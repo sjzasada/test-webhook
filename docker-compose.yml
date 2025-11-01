@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  webhook-app:
+    build: .
+    ports:
+      - "7010:7000"  # Webhook endpoint
+      - "7011:7001"  # UI
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    container_name: webhook-display-app
